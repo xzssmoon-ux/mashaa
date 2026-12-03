@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Маши ✨</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Georgia','Times New Roman',serif; overflow-x:hidden; background:#1a1a2e; color:#fff; min-height:100vh; position:relative; }
+  #snow-container { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:hidden; }
+  .snowflake { position:absolute; top:-20px; color:rgba(255,255,255,0.7); animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+  .page { display:none; min-height:100vh; position:relative; z-index:2; padding:30px 20px; flex-direction:column; align-items:center; justify-content:center; text-align:center; animation:fadeIn .6s ease; }
+  .page.active { display:flex; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  .compliment-photo { width:220px; height:220px; border-radius:50%; object-fit:cover; border:5px solid rgba(255,255,255,.8); box-shadow:0 0 30px rgba(255,105,180,.6); margin-bottom:25px; animation:float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .compliment-text { font-size:1.6rem; max-width:600px; line-height:1.5; font-style:italic; color:#ffe0f0; text-shadow:0 2px 10px rgba(0,0,0,.4); margin-bottom: 20px;}
+  .page-num { position:absolute; bottom:80px; font-size:.9rem; opacity:.6; }
+  .btn { padding:14px 40px; margin:10px; border:none; border-radius:30px; font-size:1.1rem; cursor:pointer; font-family:inherit; background:linear-gradient(135deg,#ff6b9d,#c44569); color:#fff; box-shadow:0 5px 20px rgba(255,107,157,.4); transition:all .3s; font-weight:bold; }
+  .btn:hover { transform:scale(1.07); box-shadow:0 8px 30px rgba(255,107,157,.7); }
+  .btn-secondary { background:linear-gradient(135deg,#667eea,#764ba2); }
+  .question-title { font-size:1.5rem; margin-bottom:25px; max-width:600px; }
+  .answer-input { width:90%; max-width:500px; padding:15px; border-radius:15px; border:2px solid rgba(255,255,255,.5); background:rgba(255,255,255,.15); color:#fff; font-size:1rem; font-family:inherit; outline:none; resize:vertical; min-height:80px; margin-bottom:15px; }
+  .answer-input::placeholder { color:rgba(255,255,255,.6); }
+  .error-msg { color:#ffcccc; font-size:.95rem; margin:5px 0; min-height:22px; }
+  .poem { font-size:1.2rem; line-height:1.9; font-style:italic; max-width:500px; margin-bottom:25px; }
+  .poem p { margin-bottom:18px; }
+  .heart { position:fixed; pointer-events:none; z-index:999; font-size:20px; animation:heartFly 1.2s ease-out forwards; }
+  @keyframes heartFly { 0%{opacity:1; transform:translate(0,0) scale(1);} 100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.8);} }
+  @media(max-width:600px){ .compliment-photo{width:170px;height:170px;} .compliment-text{font-size:1.3rem;} .question-title{font-size:1.2rem;} }
+</style>
+</head>
+<body>
+<div id="snow-container"></div>
+
+<div class="page active" id="page1" style="background:linear-gradient(160deg,#2d1b3d,#5a2a4a,#1a1a2e);">
+  <img class="compliment-photo" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=400&auto=format&fit=crop">
+  <div class="compliment-text">Твои глаза очень красивые) так и хочется смотреть на них вечно 😍</div>
+  <button class="btn" onclick="goToPage('page2')">Дальше →</button>
+  <div class="page-num">1 / 6</div>
+</div>
+<div class="page" id="page2" style="background:linear-gradient(160deg,#3d1b2d,#4a2a5a,#1a1a2e);">
+  <img class="compliment-photo" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop">
+  <div class="compliment-text">Ты такая красивая) Не как не могу налюбоваться тобой 💕</div>
+  <button class="btn" onclick="goToPage('page3')">Дальше →</button>
+  <div class="page-num">2 / 6</div>
+</div>
+<div class="page" id="page3" style="background:linear-gradient(160deg,#1b2d3d,#2a4a5a,#1a1a2e);">
+  <img class="compliment-photo" src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=400&auto=format&fit=crop">
+  <div class="compliment-text">С тобой так тепло и уютно, будто весь мир становится добрее ✨</div>
+  <button class="btn" onclick="goToPage('page4')">Дальше →</button>
+  <div class="page-num">3 / 6</div>
+</div>
+<div class="page" id="page4" style="background:linear-gradient(160deg,#3d2d1b,#5a4a2a,#1a1a2e);">
+  <img class="compliment-photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop">
+  <div class="compliment-text">Твоя улыбка — это что-то невероятное, она освещает всё вокруг 😊</div>
+  <button class="btn" onclick="goToPage('page5')">Дальше →</button>
+  <div class="page-num">4 / 6</div>
+</div>
+<div class="page" id="page5" style="background:linear-gradient(160deg,#1b3d2d,#2a5a4a,#1a1a2e);">
+  <img class="compliment-photo" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400&auto=format&fit=crop">
+  <div class="compliment-text">Ты — как маленькое чудо, которое хочется беречь 🌸</div>
+  <button class="btn" onclick="goToPage('page6')">Дальше →</button>
+  <div class="page-num">5 / 6</div>
+</div>
+<div class="page" id="page6" style="background:linear-gradient(160deg,#2d1b3d,#4a2a5a,#1a1a2e);">
+  <img class="compliment-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop">
+  <div class="compliment-text">Мне очень повезло, что ты есть в моей жизни ❤️</div>
+  <button class="btn" onclick="goToPage('page7')">Дальше →</button>
+  <div class="page-num">6 / 6</div>
+</div>
+
+<div class="page" id="page7" style="background:linear-gradient(160deg,#2a1b3d,#5a2a4a,#0f0f1a);">
+  <div class="question-title" style="font-size:1.8rem;">Хочешь продолжить дальше? 🥺</div>
+  <button class="btn" onclick="goToPage('page8')">Да 💖</button>
+  <button class="btn btn-secondary" onclick="showNoMessage()">Нет</button>
+  <div id="no-msg" class="error-msg" style="margin-top:20px;max-width:400px;"></div>
+</div>
+
+<div class="page" id="page8" style="background:linear-gradient(160deg,#1b2d3d,#2a4a5a,#0f1a1a);">
+  <div class="question-title">1. Где мы познакомились ?</div>
+  <textarea class="answer-input" id="ans1" placeholder="Напиши свой ответ..."></textarea>
+  <div class="error-msg" id="err1"></div>
+  <button class="btn" onclick="submitAnswer(1)">Дальше →</button>
+</div>
+<div class="page" id="page9" style="background:linear-gradient(160deg,#3d1b2d,#5a2a4a,#1a0f1a);">
+  <div class="question-title">2. Какое у тебя о мне впечатление (только честно) ?</div>
+  <textarea class="answer-input" id="ans2" placeholder="Честно-честно..."></textarea>
+  <div class="error-msg" id="err2"></div>
+  <button class="btn" onclick="submitAnswer(2)">Дальше →</button>
+</div>
+<div class="page" id="page10" style="background:linear-gradient(160deg,#1b3d2d,#2a5a4a,#0f1a1a);">
+  <div class="question-title">3. Сколько у тебя было парней?</div>
+  <textarea class="answer-input" id="ans3" placeholder="Можешь не отвечать..."></textarea>
+  <div class="error-msg" id="err3"></div>
+  <button class="btn" onclick="submitAnswer(3)">Дальше →</button>
+  <button class="btn btn-secondary" onclick="skipAnswer(3)">Пропустить</button>
+</div>
+<div class="page" id="page11" style="background:linear-gradient(160deg,#3d2d1b,#5a4a2a,#1a1a0f);">
+  <div class="question-title">4. Ты кого-то любила по-настоящему ?</div>
+  <button class="btn" onclick="submitAnswer(4,'Да')">Да 💗</button>
+  <button class="btn btn-secondary" onclick="submitAnswer(4,'Нет')">Нет</button>
+</div>
+<div class="page" id="page12" style="background:linear-gradient(160deg,#2d1b3d,#3d2a5a,#0f0f1a);">
+  <div class="question-title">5. Какой ты вопрос хочешь мне задать, но боишься ?</div>
+  <textarea class="answer-input" id="ans5" placeholder="Не бойся, пиши..."></textarea>
+  <div class="error-msg" id="err5"></div>
+  <button class="btn" onclick="submitAnswer(5)">Дальше →</button>
+</div>
+
+<div class="page" id="page13" style="background:linear-gradient(160deg,#2a1b3d,#4a2a5a,#1a0f2a);">
+  <div class="poem">
+    <p>Когда ты рядом и светло<br>И на сердце так тепло.<br>Улыбнёшься — день становится хорошим)<br>Ничего не надо больше</p>
+    <p>Любишь пить и любит смех<br>Тебе всегда хватает всех<br>С тобой уютно и легко<br>Даже если далеко</p>
+    <p>Пусть у тебя всё будет хорошо<br>И жизни радостно, светло<br>Чтобы чаще улыбалась<br>Чтобы просто не грустила</p>
+  </div>
+  <textarea class="answer-input" id="finalThought" placeholder="Напиши, что ты думаешь после всего этого..."></textarea>
+  <div class="error-msg" id="errFinal"></div>
+  <button class="btn" onclick="submitFinal()">Продолжить →</button>
+</div>
+
+<div class="page" id="page14" style="background:linear-gradient(160deg,#1a1a2e,#2a1b3d,#0f0f1a);">
+  <div class="question-title" style="font-size:1.8rem;">Спасибо, что дошла до конца 💖</div>
+  <p style="max-width:500px;margin-bottom:25px;color:#ffe0f0;">Отправь мне всё, что писала, одним сообщением в Telegram.</p>
+  <button class="btn" onclick="sendToTelegram()">Написать в лс 💌</button>
+</div>
+
+<script>
+const BOT_TOKEN = '9049441522:AAEEACc5Q1wD0ASwxm81jOvH1GMFDO2JHW0';
+const CHAT_ID   = '8570961249';
+
+const snowContainer = document.getElementById('snow-container');
+for (let i=0;i<40;i++){
+  const s = document.createElement('div');
+  s.className='snowflake';
+  s.textContent=['❄','❅','❆','✦','·'][Math.floor(Math.random()*5)];
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=(6+Math.random()*8)+'s';
+  s.style.animationDelay=Math.random()*5+'s';
+  s.style.fontSize=(8+Math.random()*14)+'px';
+  s.style.opacity=0.3+Math.random()*0.5;
+  snowContainer.appendChild(s);
+}
+
+let answers = {};
+
+// ИСПРАВЛЕННАЯ ОТПРАВКА (через прокси, чтобы GitHub не блокировал)
+async function sendToBot(text) {
+  try {
+    await fetch('https://corsproxy.io/?https://api.telegram.org/bot' + BOT_TOKEN + '/sendMessage?chat_id=' + CHAT_ID + '&text=' + encodeURIComponent(text), {
+      method: 'GET'
+    });
+  } catch(e) { console.error('telegram error', e); }
+}
+
+function goToPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Уведомление о входе
+sendToBot('🌸 Маша зашла на сайт');
+
+function submitAnswer(num, forcedValue) {
+  const errEl = document.getElementById('err'+num);
+  let val = forcedValue !== undefined ? forcedValue :
+    (document.getElementById('ans'+num)?.value.trim() || '');
+  if (!val) { if (errEl) errEl.textContent='Сначала ответь на вопрос)'; return; }
+  if (errEl) errEl.textContent='';
+  answers['q'+num] = val;
+  const labels = {1:'1. Где познакомились',2:'2. Впечатление',3:'3. Сколько парней',4:'4. Любила по-настоящему',5:'5. Боится спросить'};
+  sendToBot('💌 ' + labels[num] + ':\n' + val);
+  const next = {1:'page9',2:'page10',3:'page11',4:'page12',5:'page13'}[num];
+  if (next) goToPage(next);
+}
+function skipAnswer(num) {
+  answers['q'+num] = '(пропущено)';
+  sendToBot('💌 3. Сколько парней:\n(пропущено)');
+  goToPage('page11');
+}
+function submitFinal() {
+  const val = document.getElementById('finalThought').value.trim();
+  const err = document.getElementById('errFinal');
+  if (!val) { err.textContent='Напиши хоть что-нибудь 🥺'; return; }
+  err.textContent='';
+  answers['final'] = val;
+  sendToBot('💖 После прочтения:\n' + val);
+  goToPage('page14');
+}
+function showNoMessage() {
+  document.getElementById('no-msg').textContent='Жаль... но я всё равно рад, что ты заглянула. Береги себя 💕';
+  sendToBot('😔 Маша ответила "Нет" на вопрос "Хочешь продолжить?"');
+}
+
+function sendToTelegram() {
+  const a = answers;
+  let text = 'Привет! Я с сайта для Маши ✨\n\n';
+  text += '1. Где познакомились: ' + (a.q1||'—') + '\n';
+  text += '2. Впечатление: ' + (a.q2||'—') + '\n';
+  text += '3. Было парней: ' + (a.q3||'—') + '\n';
+  text += '4. Любила по-настоящему: ' + (a.q4||'—') + '\n';
+  text += '5. Боится спросить: ' + (a.q5||'—') + '\n';
+  text += 'После прочтения: ' + (a.final||'—');
+  window.open('https://t.me/uwukf?text='+encodeURIComponent(text), '_blank');
+}
+
+document.addEventListener('click', e=>{
+  const emojis=['❤️','💖','💕','🌸','✨','🎀','💗'];
+  for (let i=0;i<4;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left=e.clientX+'px';
+    h.style.top=e.clientY+'px';
+    h.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    h.style.setProperty('--dy',(Math.random()*-120-30)+'px');
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1200);
+  }
+});
+</script>
+</body>
+</html>
